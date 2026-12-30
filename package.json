@@ -1,0 +1,11 @@
+{
+  "name": "knit-hand",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "bake": "sh bake/run.sh"
+  },
+  "dependencies": { "three": "0.188.0" }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Knit Hand</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Knitted glove. Drag to turn, scroll or pinch to zoom."></canvas>
+    <svg id="pointer" aria-hidden="true">
+      <g fill="none">
+        <path />
+        <circle r="9" />
+        <circle r="2" />
+      </g>
+    </svg>
+    <header>
+      <h1>Knit Hand</h1>
+      <button id="reset" title="Reset camera (R)">
+        Reset view <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2 5.3M4 5v7h7" /></svg>
+      </button>
+    </header>
+    <div id="loading" role="status">Loading the knit…</div>
+    <main hidden>
+      <div id="detail">
+        <div id="scope"></div>
+        <div class="caption">Index knuckle <output id="percent"></output></div>
+      </div>
+      <div id="legend"><span>Compression</span><i></i>Stretch</div>
+      <footer>
+        <nav aria-label="Material view">
+          <button aria-pressed="true">Knit</button><button aria-pressed="false">Strain</button
+          ><button aria-pressed="false">Normals</button
+          ><button aria-pressed="false">Roughness</button
+          ><button aria-pressed="false">Occlusion</button
+          ><button aria-pressed="false">Stitches</button>
+        </nav>
+        <div class="options">
+          <label><input id="correct" type="checkbox" checked />Width correction</label>
+          <label><input id="zoom" type="checkbox" checked />Yarn lens</label>
+        </div>
+        <div id="playback">
+          <button id="play" title="Pause (Space)" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M7 5v14M16 5v14" /></svg>
+          </button>
+          <input
+            aria-label="Animation frame"
+            type="range"
+            id="frame"
+            min="0"
+            max="263"
+            step="1"
+            value="0"
+          />
+          <output id="count">001 / 264</output>
+          <button id="speed" title="Change playback speed">1×</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./src/demo.js"></script>
+  </body>
+</html>
